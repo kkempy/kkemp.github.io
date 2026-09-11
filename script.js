@@ -10,32 +10,108 @@ const state = {
 
   projects: [
     {
-      title: "Privacy-Preserving Walk-Away Lock",
-      desc: "A Python tool that automatically locks your screen the moment you leave, and only unlocks when it recognises your face on return — no passwords, no manual action, no cloud.",
-      tags: ["Python", "OpenCV", "Mediapipe", "Computer Vision"],
+      title: "FaceLock — Face-Presence Screen Locker",
+      desc: "My CS dissertation. A cross-platform security tool that locks your screen the moment you step away and unlocks only when it recognises you — using face identity, mouse behavioural biometrics, and keystroke dynamics. Entirely local, no cloud.",
+      tags: ["Python", "OpenCV", "MediaPipe", "ONNX", "scikit-learn", "Windows API"],
       links: {
         github: "https://github.com/kkempy/Privacy-Preserving-Walk-Away-Lock-with-Presence-Based-Security-Lightweight-Identity-Verification",
+        live: "https://kkemp.co.uk"
+      },
+      caseStudy: {
+        problem: "Unattended devices are a serious and often overlooked physical security risk. Timer-based locks are too slow and manual locking gets forgotten. I wanted to build something automatic that respected user privacy — all processing on-device, no cloud, no data leaving the machine.",
+        approach: [
+          "Built a tri-layer authentication pipeline: face identity (MediaPipe BlazeFace + OpenCV SFace via ONNX) as the primary layer, mouse behavioural biometrics (14-feature vector: velocity, acceleration, curvature, jitter, click patterns) as the second, and keystroke dynamics (12-feature vector: dwell time, flight time, digraph timing) as the third — each layer capable of independently triggering a lock.",
+          "Used Welford online statistics and scikit-learn IsolationForest for the behavioural modules. Combined Gaussian likelihood and IsolationForest scores via min() rather than averaging, so a single anomalous layer cannot be masked by the others passing.",
+          "Secured the face embedding gallery with HMAC-SHA256 integrity verification backed by the Windows Credential Store, and implemented TOFU SHA-256 pinning for both TFLite and ONNX model files to defend against silent model-replacement attacks.",
+          "Designed self-improving gallery auto-enrolment (high-confidence embeddings, capped at 50), a 2-second best-frame selection window, 8-frame rolling score buffer, and meeting mode (camera release for video calls). Ships with CSV audit logging throughout.",
+          "Targeted Windows first (LockWorkStation API), with cross-platform support for macOS and Linux via conditional OS detection."
+        ],
+        results: [
+          "Full working application — automatic lock on departure, face + behavioural unlock on return, zero manual interaction during normal use.",
+          "Entirely on-device: face recognition, anomaly detection, and credential storage all run locally with no external calls.",
+          "Dissertation project for COMP6024 — documented end-to-end with published writeup and demo at kkemp.co.uk."
+        ],
+        stack: ["Python", "OpenCV", "MediaPipe", "ONNX", "scikit-learn", "Windows API", "HMAC-SHA256"]
+      }
+    },
+    {
+      title: "Sentiment & NLP Research Tool",
+      desc: "Trained and compared BiLSTM vs fine-tuned DistilBERT for text sentiment classification, alongside Word2Vec embeddings from scratch, a seq2seq translation model, and extractive summarisation — all evaluated against real benchmarks.",
+      tags: ["Python", "PyTorch", "DistilBERT", "BiLSTM", "NLP", "NumPy"],
+      links: {
+        github: "#",
         live: "#"
       },
       caseStudy: {
-        problem: "Unattended devices are one of the most overlooked physical security risks. Timer-based locks are too slow; manual locking gets forgotten. I wanted to build something that worked automatically and respected user privacy — no cloud, no data leaving the machine.",
+        problem: "For my NLP module (COMP6028) I wanted to go beyond running pretrained models and actually understand the difference between training from scratch and fine-tuning — and where each breaks down.",
         approach: [
-          "Used Mediapipe's pose detection to track when the registered user leaves the webcam frame, triggering an immediate OS-level screen lock.",
-          "Added lightweight face recognition on return — the screen only unlocks for the authorised user, blocking anyone else who sits down.",
-          "Iterated on detection sensitivity to cut false positives (looking away briefly, poor lighting) without slowing response time.",
-          "Kept all processing fully local — no API calls, no data sent anywhere. Privacy is built in, not bolted on."
+          "Trained and compared BiLSTM (approx. 60% accuracy) vs fine-tuned DistilBERT (87.5%) on the SST-2 dataset using PyTorch — documented why the gap exists, not just that it does.",
+          "Built Word2Vec embeddings from scratch; validated using analogy accuracy, cosine similarity scoring, and t-SNE cluster visualisation to confirm semantic structure was captured.",
+          "Implemented a seq2seq machine translation model with attention mechanism over ~19,000 EN–FR sentence pairs; analysed overfitting patterns across training epochs.",
+          "Evaluated extractive summarisation against Lead-3 baseline using ROUGE-1, ROUGE-2, and ROUGE-L metrics to assess whether the model added genuine value over a naive approach."
         ],
         results: [
-          "Working application with automatic lock and unlock — zero interaction needed during normal use.",
-          "Entirely local: identity checks run on-device with no external dependencies.",
-          "Documented end-to-end and published on GitHub with clear setup instructions."
+          "DistilBERT fine-tune reached 87.5% on SST-2 vs BiLSTM at 60% — clear demonstration of transfer learning gains on limited compute.",
+          "Full written research report produced covering methodology, experimental design, results, and analysis.",
+          "Practical grounding in the full NLP pipeline: tokenisation, embeddings, attention, sequence modelling, and evaluation metrics."
         ],
-        stack: ["Python", "OpenCV", "Mediapipe"]
+        stack: ["Python", "PyTorch", "DistilBERT", "BiLSTM", "Word2Vec", "NumPy", "Pandas"]
+      }
+    },
+    {
+      title: "Minecraft Fabric Mod — Automated Chest Sorter",
+      desc: "A server-side Java mod for Minecraft 1.21 that adds a /autosort command — scans a 10-block radius, collects all chest inventories, and redistributes items across an 11-category enum. Actively maintained.",
+      tags: ["Java", "Fabric API", "Gradle", "Minecraft 1.21"],
+      links: {
+        github: "https://github.com/kkempy",
+        live: "#"
+      },
+      caseStudy: {
+        problem: "After going back to Minecraft I found myself spending too much time manually sorting chests. I wanted a command-driven tool that could reorganise an entire base's storage in one shot — and I wanted to build it properly, not just copy a script.",
+        approach: [
+          "Used the Fabric API to register a custom server-side command (/autosort) that fires on command execution and operates within a configurable block radius.",
+          "Implemented a 10-block radius scan that collects all reachable chest inventories, pools the contents, and redistributes items across an 11-category enum (ores, food, tools, redstone, etc.).",
+          "Built and actively maintained using an AI-assisted development workflow (Claude, GitHub Copilot) — treating it as a practical exercise in prompt engineering and iterative AI-augmented software development.",
+          "Delivered as a complete multi-file project with Gradle build configuration and full README documentation so other users can set it up and run it themselves."
+        ],
+        results: [
+          "Working server-side mod — /autosort command sorts an entire base's chest storage in seconds.",
+          "Complete project with Gradle build config, structured codebase, and user documentation.",
+          "Actively maintained: ongoing project that keeps my Java sharp and tests real-world AI-assisted development workflows."
+        ],
+        stack: ["Java", "Fabric API", "Gradle", "Minecraft 1.21"]
+      }
+    },
+    {
+      title: "IoT Fridge Door Monitor",
+      desc: "A battery-friendly ESP32 firmware project that monitors fridge door open/close events and temperature via FSR and DHT22 sensors, sends push notifications through ntfy.sh, and configures itself via a captive portal — no hardcoded credentials. Includes a companion Android app and a 3D-printed enclosure.",
+      tags: ["C", "ESP32", "IoT", "Arduino IDE", "MIT App Inventor", "3D Printing"],
+      links: {
+        github: "https://github.com/kkempy",
+        live: "#"
+      },
+      caseStudy: {
+        problem: "University IoT module project (COMP6015, 80% of grade). I wanted to go beyond a proof-of-concept and build something production-grade — with real hardware constraints, proper credential storage, low power operation, and a working companion app.",
+        approach: [
+          "Built on the ESP32 Feather V2 with a force-sensitive resistor (FSR) for door detection and a DHT22 for temperature monitoring. Push notifications delivered via ntfy.sh — no cloud subscription required.",
+          "Implemented a captive portal for WiFi credential entry so the device configures itself on first boot without hardcoded SSIDs. Credentials stored securely in NVS (non-volatile storage).",
+          "Diagnosed and resolved an ADC2/WiFi hardware conflict — ADC2 is unusable while WiFi is active on ESP32, requiring a pin remapping mid-project.",
+          "Hit an IRAM overflow when running WiFi and BLE simultaneously — resolved by removing BLE and routing all configuration through the captive portal instead.",
+          "Implemented light sleep between events to extend battery life. Firmware iterated through 8 versions and 27+ commits, with each major change code-audited before integration.",
+          "Designed and 3D-printed a custom enclosure in multiple iterations — honeycomb lid venting for airflow, external screw ears for mounting, sized to fit the breadboard and wiring."
+        ],
+        results: [
+          "Fully working IoT device — door events and temperature readings trigger real push notifications to an Android app.",
+          "Self-configuring via captive portal with no hardcoded credentials and NVS credential persistence across reboots.",
+          "Custom 3D-printed enclosure and companion MIT App Inventor Android app delivered alongside the firmware.",
+          "Submitted for COMP6015 — one of two flagship projects used across job applications."
+        ],
+        stack: ["C", "ESP32", "Arduino IDE", "ntfy.sh", "MIT App Inventor", "NVS", "DHT22", "FSR"]
       }
     },
     {
       title: "Cyber Security Portfolio Site",
-      desc: "This site — hand-coded from scratch without any frameworks, hosted on GitHub Pages with a custom domain, and built with security-conscious practices throughout.",
+      desc: "This site — hand-coded from scratch in vanilla HTML, CSS, and JS with no frameworks, hosted on GitHub Pages with a custom domain, and built with security-conscious practices throughout.",
       tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
       links: {
         github: "https://github.com/kkempy/kkemp.github.io",
@@ -63,19 +139,19 @@ const state = {
     {
       title: "Facial Recognition: How It Actually Works",
       date: "2026-03-01",
-      desc: "I used facial recognition in my walk-away lock project. Here's what I learned going beyond the library — encodings, distance matching, and where it fails.",
+      desc: "I used facial recognition in FaceLock. Here's what I learned going beyond the library — encodings, cosine similarity distance matching, ONNX model deployment, and where it fails under real conditions.",
       href: "writeups/facial-recognition.html"
     },
     {
       title: "Keystroke & Mouse Tracking: What I Built and Why It Matters",
       date: "2026-02-10",
-      desc: "I built a basic input logger in Python to understand how it works, then looked at how the same techniques get weaponised — and what that means for detection.",
+      desc: "I built a behavioural biometrics system for my dissertation. Here's how it works, what features matter, and how the same techniques get weaponised — and what that means for detection.",
       href: "writeups/keystroke-mouse-tracking.html"
     },
     {
       title: "NLP: What I Actually Learned",
       date: "2026-01-20",
-      desc: "Notes from my NLP module — tokenisation, embeddings, and why natural language processing keeps showing up in security more than most people expect.",
+      desc: "Notes from my NLP module — tokenisation, embeddings, attention, and why DistilBERT at 87.5% beats BiLSTM at 60%. Plus why NLP keeps showing up in security more than most people expect.",
       href: "writeups/nlp-what-i-learned.html"
     }
   ]
@@ -166,9 +242,11 @@ new IntersectionObserver((entries, obs) => {
 
 // ─── Ticker ───────────────────────────────────────────────────────────────────
 const tickerItems = [
-  "Web Security", "AppSec", "OpenCV", "Python", "Secure Dev",
+  "Web Security", "AppSec", "FaceLock", "Python", "Secure Dev",
   "Penetration Testing", "Burp Suite", "Linux", "OWASP Top 10",
-  "Computer Vision", "JavaScript", "GitHub Pages", "TCP/IP", "Bash"
+  "Biometrics", "PyTorch", "ONNX", "NLP", "Computer Vision",
+  "JavaScript", "GitHub Pages", "TCP/IP", "Bash", "Java", "TryHackMe",
+  "scikit-learn", "IsolationForest", "First Class Honours"
 ];
 function buildTicker() {
   const track = $("#tickerTrack");
@@ -195,7 +273,7 @@ document.addEventListener("mousemove", e => {
 function projectCard(p, idx) {
   const tags = p.tags.map(t => `<span class="badge">${escapeHtml(t)}</span>`).join("");
   const num  = String(idx + 1).padStart(2, "0");
-  const gh   = p.links.github
+  const gh   = p.links.github && p.links.github !== "#"
     ? `<a class="link" href="${p.links.github}" target="_blank" rel="noreferrer">GitHub →</a>` : "";
   const live = p.links.live && p.links.live !== "#"
     ? `<a class="link" href="${p.links.live}" target="_blank" rel="noreferrer">Live →</a>` : "";
@@ -251,7 +329,7 @@ function openModal(idx) {
     <h4>Stack</h4>
     <p>${cs.stack.map(s => `<span class="badge">${escapeHtml(s)}</span>`).join(" ")}</p>`;
   const links = [];
-  if (p.links.github)
+  if (p.links.github && p.links.github !== "#")
     links.push(`<a class="link" href="${p.links.github}" target="_blank" rel="noreferrer">GitHub →</a>`);
   if (p.links.live && p.links.live !== "#")
     links.push(`<a class="link" href="${p.links.live}" target="_blank" rel="noreferrer">Live →</a>`);
