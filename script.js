@@ -10,48 +10,48 @@ const state = {
 
   projects: [
     {
-      title: "FaceLock — Face-Presence Screen Locker",
-      desc: "My CS dissertation. A cross-platform security tool that locks your screen the moment you step away and unlocks only when it recognises you — using face identity, mouse behavioural biometrics, and keystroke dynamics. Entirely local, no cloud.",
+      title: "FaceLock: Face-Presence Screen Locker",
+      desc: "My CS dissertation. A cross-platform security tool that locks your screen the moment you step away and unlocks only when it recognises you, using face identity, mouse behavioural biometrics and keystroke dynamics. Entirely local, no cloud.",
       tags: ["Python", "OpenCV", "MediaPipe", "ONNX", "scikit-learn", "Windows API"],
       links: {
-        github: "https://github.com/kkempy/Privacy-Preserving-Walk-Away-Lock-with-Presence-Based-Security-Lightweight-Identity-Verification",
-        live: "https://kkemp.co.uk"
+        github: "#",
+        live: "#"
       },
       caseStudy: {
-        problem: "Unattended devices are a serious and often overlooked physical security risk. Timer-based locks are too slow and manual locking gets forgotten. I wanted to build something automatic that respected user privacy — all processing on-device, no cloud, no data leaving the machine.",
+        problem: "Unattended devices are a serious and often overlooked physical security risk. Timer-based locks are too slow and manual locking gets forgotten. I wanted to build something automatic that respected user privacy: all processing on-device, no cloud, no data leaving the machine.",
         approach: [
-          "Built a tri-layer authentication pipeline: face identity (MediaPipe BlazeFace + OpenCV SFace via ONNX) as the primary layer, mouse behavioural biometrics (14-feature vector: velocity, acceleration, curvature, jitter, click patterns) as the second, and keystroke dynamics (12-feature vector: dwell time, flight time, digraph timing) as the third — each layer capable of independently triggering a lock.",
+          "Built a tri-layer authentication pipeline: face identity (MediaPipe BlazeFace + OpenCV SFace via ONNX) as the primary layer, mouse behavioural biometrics (14-feature vector: velocity, acceleration, curvature, jitter, click patterns) as the second, and keystroke dynamics (12-feature vector: dwell time, flight time, digraph timing) as the third. Each layer can trigger a lock on its own.",
           "Used Welford online statistics and scikit-learn IsolationForest for the behavioural modules. Combined Gaussian likelihood and IsolationForest scores via min() rather than averaging, so a single anomalous layer cannot be masked by the others passing.",
           "Secured the face embedding gallery with HMAC-SHA256 integrity verification backed by the Windows Credential Store, and implemented TOFU SHA-256 pinning for both TFLite and ONNX model files to defend against silent model-replacement attacks.",
           "Designed self-improving gallery auto-enrolment (high-confidence embeddings, capped at 50), a 2-second best-frame selection window, 8-frame rolling score buffer, and meeting mode (camera release for video calls). Ships with CSV audit logging throughout.",
           "Targeted Windows first (LockWorkStation API), with cross-platform support for macOS and Linux via conditional OS detection."
         ],
         results: [
-          "Full working application — automatic lock on departure, face + behavioural unlock on return, zero manual interaction during normal use.",
+          "Full working application: automatic lock on departure, face + behavioural unlock on return, zero manual interaction during normal use.",
           "Entirely on-device: face recognition, anomaly detection, and credential storage all run locally with no external calls.",
-          "Dissertation project for COMP6024 — documented end-to-end with published writeup and demo at kkemp.co.uk."
+          "Dissertation project for COMP6024, with writeups on the face recognition and behavioural biometrics layers on this site."
         ],
         stack: ["Python", "OpenCV", "MediaPipe", "ONNX", "scikit-learn", "Windows API", "HMAC-SHA256"]
       }
     },
     {
       title: "Sentiment & NLP Research Tool",
-      desc: "Trained and compared BiLSTM vs fine-tuned DistilBERT for text sentiment classification, alongside Word2Vec embeddings from scratch, a seq2seq translation model, and extractive summarisation — all evaluated against real benchmarks.",
+      desc: "Trained and compared BiLSTM vs fine-tuned DistilBERT for text sentiment classification, alongside Word2Vec embeddings from scratch, a seq2seq translation model, and extractive summarisation, all evaluated against real benchmarks.",
       tags: ["Python", "PyTorch", "DistilBERT", "BiLSTM", "NLP", "NumPy"],
       links: {
         github: "#",
         live: "#"
       },
       caseStudy: {
-        problem: "For my NLP module (COMP6028) I wanted to go beyond running pretrained models and actually understand the difference between training from scratch and fine-tuning — and where each breaks down.",
+        problem: "For my NLP module (COMP6028) I wanted to go beyond running pretrained models and actually understand the difference between training from scratch and fine-tuning, and where each breaks down.",
         approach: [
-          "Trained and compared BiLSTM (approx. 60% accuracy) vs fine-tuned DistilBERT (87.5%) on the SST-2 dataset using PyTorch — documented why the gap exists, not just that it does.",
+          "Trained and compared BiLSTM (approx. 60% accuracy) vs fine-tuned DistilBERT (87.5%) on the SST-2 dataset using PyTorch, and documented why the gap exists, not just that it does.",
           "Built Word2Vec embeddings from scratch; validated using analogy accuracy, cosine similarity scoring, and t-SNE cluster visualisation to confirm semantic structure was captured.",
           "Implemented a seq2seq machine translation model with attention mechanism over ~19,000 EN–FR sentence pairs; analysed overfitting patterns across training epochs.",
           "Evaluated extractive summarisation against Lead-3 baseline using ROUGE-1, ROUGE-2, and ROUGE-L metrics to assess whether the model added genuine value over a naive approach."
         ],
         results: [
-          "DistilBERT fine-tune reached 87.5% on SST-2 vs BiLSTM at 60% — clear demonstration of transfer learning gains on limited compute.",
+          "DistilBERT fine-tune reached 87.5% on SST-2 vs BiLSTM at 60%, a clear example of transfer learning gains on limited compute.",
           "Full written research report produced covering methodology, experimental design, results, and analysis.",
           "Practical grounding in the full NLP pipeline: tokenisation, embeddings, attention, sequence modelling, and evaluation metrics."
         ],
@@ -59,74 +59,74 @@ const state = {
       }
     },
     {
-      title: "Minecraft Fabric Mod — Automated Chest Sorter",
-      desc: "A server-side Java mod for Minecraft 1.21 that adds a /autosort command — scans a 10-block radius, collects all chest inventories, and redistributes items across an 11-category enum. Actively maintained.",
-      tags: ["Java", "Fabric API", "Gradle", "Minecraft 1.21"],
+      title: "Minecraft Fabric Mod: Auto-Sort MC",
+      desc: "A Java mod for Minecraft 26.1 that sorts your storage for you. Pick destination chests in-game with /chestselect, map item categories to them with simple text files, then run /autosort sort to distribute everything.",
+      tags: ["Java", "Fabric API", "Gradle", "Mixins", "Minecraft 26.1"],
       links: {
-        github: "https://github.com/kkempy",
+        github: "#",
         live: "#"
       },
       caseStudy: {
-        problem: "After going back to Minecraft I found myself spending too much time manually sorting chests. I wanted a command-driven tool that could reorganise an entire base's storage in one shot — and I wanted to build it properly, not just copy a script.",
+        problem: "After going back to Minecraft I was spending too much time sorting chests by hand. I wanted a command-driven tool that could reorganise a whole base's storage in one go, and I wanted it to work properly in multiplayer rather than being a single-player hack.",
         approach: [
-          "Used the Fabric API to register a custom server-side command (/autosort) that fires on command execution and operates within a configurable block radius.",
-          "Implemented a 10-block radius scan that collects all reachable chest inventories, pools the contents, and redistributes items across an 11-category enum (ores, food, tools, redstone, etc.).",
-          "Built and actively maintained using an AI-assisted development workflow (Claude, GitHub Copilot) — treating it as a practical exercise in prompt engineering and iterative AI-augmented software development.",
-          "Delivered as a complete multi-file project with Gradle build configuration and full README documentation so other users can set it up and run it themselves."
+          "Split the mod into a client side and a server side. The client handles chest selection, in-world highlighting and commands, then sends the ordered chest list to the server in a custom network packet, so the server does the actual item moves.",
+          "Chest selection uses a mixin on block interaction: with /chestselect on, right-clicking a chest adds or removes it, and selected chests are outlined in the world so you can see what's picked.",
+          "Categories are plain numbered text files (0.txt, 1.txt and so on) in the config folder, each listing item IDs. Category 0 goes to the first selected chest, category 1 to the second, and /autosort reload picks up edits without restarting.",
+          "Built with an AI-assisted workflow (Claude, GitHub Copilot) and treated as a practical exercise in directing, reviewing and debugging AI-written code, including porting it through breaking Minecraft API changes."
         ],
         results: [
-          "Working server-side mod — /autosort command sorts an entire base's chest storage in seconds.",
-          "Complete project with Gradle build config, structured codebase, and user documentation.",
-          "Actively maintained: ongoing project that keeps my Java sharp and tests real-world AI-assisted development workflows."
+          "Working mod with sort, clear, list, status and reload subcommands.",
+          "Client/server split means sorting is done server-side, so it works on multiplayer servers running the mod.",
+          "About 1,100 lines of Java across nine classes, built with Gradle and Fabric Loom."
         ],
-        stack: ["Java", "Fabric API", "Gradle", "Minecraft 1.21"]
+        stack: ["Java", "Fabric API", "Fabric Loom", "Gradle", "Mixins"]
       }
     },
     {
       title: "IoT Fridge Door Monitor",
-      desc: "A battery-friendly ESP32 firmware project that monitors fridge door open/close events and temperature via FSR and DHT22 sensors, sends push notifications through ntfy.sh, and configures itself via a captive portal — no hardcoded credentials. Includes a companion Android app and a 3D-printed enclosure.",
+      desc: "A battery-friendly ESP32 firmware project that monitors fridge door open/close events and temperature via FSR and DHT22 sensors, sends push notifications through ntfy.sh, and configures itself through a captive portal, so there are no hardcoded credentials. Includes a companion Android app and a 3D-printed enclosure.",
       tags: ["C", "ESP32", "IoT", "Arduino IDE", "MIT App Inventor", "3D Printing"],
       links: {
-        github: "https://github.com/kkempy",
+        github: "#",
         live: "#"
       },
       caseStudy: {
-        problem: "University IoT module project (COMP6015, 80% of grade). I wanted to go beyond a proof-of-concept and build something production-grade — with real hardware constraints, proper credential storage, low power operation, and a working companion app.",
+        problem: "University IoT module project (COMP6015, 80% of grade). I wanted to go beyond a proof-of-concept and build something closer to a real product, with real hardware constraints, proper credential storage, low power operation, and a working companion app.",
         approach: [
-          "Built on the ESP32 Feather V2 with a force-sensitive resistor (FSR) for door detection and a DHT22 for temperature monitoring. Push notifications delivered via ntfy.sh — no cloud subscription required.",
+          "Built on the ESP32 Feather V2 with a force-sensitive resistor (FSR) for door detection and a DHT22 for temperature monitoring. Push notifications go through ntfy.sh, so no cloud subscription is needed.",
           "Implemented a captive portal for WiFi credential entry so the device configures itself on first boot without hardcoded SSIDs. Credentials stored securely in NVS (non-volatile storage).",
-          "Diagnosed and resolved an ADC2/WiFi hardware conflict — ADC2 is unusable while WiFi is active on ESP32, requiring a pin remapping mid-project.",
-          "Hit an IRAM overflow when running WiFi and BLE simultaneously — resolved by removing BLE and routing all configuration through the captive portal instead.",
+          "Diagnosed and resolved an ADC2/WiFi hardware conflict. ADC2 is unusable while WiFi is active on ESP32, requiring a pin remapping mid-project.",
+          "Hit an IRAM overflow when running WiFi and BLE simultaneously, resolved by removing BLE and routing all configuration through the captive portal instead.",
           "Implemented light sleep between events to extend battery life. Firmware iterated through 8 versions and 27+ commits, with each major change code-audited before integration.",
-          "Designed and 3D-printed a custom enclosure in multiple iterations — honeycomb lid venting for airflow, external screw ears for mounting, sized to fit the breadboard and wiring."
+          "Designed and 3D-printed a custom enclosure in multiple iterations: honeycomb lid venting for airflow, external screw ears for mounting, sized to fit the breadboard and wiring."
         ],
         results: [
-          "Fully working IoT device — door events and temperature readings trigger real push notifications to an Android app.",
+          "Fully working IoT device: door events and temperature readings trigger real push notifications to an Android app.",
           "Self-configuring via captive portal with no hardcoded credentials and NVS credential persistence across reboots.",
           "Custom 3D-printed enclosure and companion MIT App Inventor Android app delivered alongside the firmware.",
-          "Submitted for COMP6015 — one of two flagship projects used across job applications."
+          "Submitted for COMP6015."
         ],
         stack: ["C", "ESP32", "Arduino IDE", "ntfy.sh", "MIT App Inventor", "NVS", "DHT22", "FSR"]
       }
     },
     {
       title: "Cyber Security Portfolio Site",
-      desc: "This site — hand-coded from scratch in vanilla HTML, CSS, and JS with no frameworks, hosted on GitHub Pages with a custom domain, and built with security-conscious practices throughout.",
+      desc: "This site, hand-coded from scratch in vanilla HTML, CSS and JS with no frameworks, hosted on GitHub Pages with a custom domain, and built with security-conscious practices throughout.",
       tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
       links: {
         github: "https://github.com/kkempy/kkemp.github.io",
         live: "https://kkemp.co.uk"
       },
       caseStudy: {
-        problem: "I needed something to actually show people — a live, deployed site that demonstrates both frontend ability and security awareness, without spending money on hosting or reaching for a framework I didn't need.",
+        problem: "I needed something to actually show people: a live, deployed site that demonstrates both frontend ability and security awareness, without spending money on hosting or reaching for a framework I didn't need.",
         approach: [
-          "Built the whole thing in vanilla HTML, CSS and JS. No React, no build pipeline, no dependencies — just the platform.",
+          "Built the whole thing in vanilla HTML, CSS and JS. No React, no build pipeline, no dependencies, just the platform.",
           "Deployed to GitHub Pages with a custom .co.uk domain. Ongoing cost: the domain only.",
           "Applied security-conscious frontend thinking throughout: all dynamic content rendered through escapeHtml() to prevent XSS, no inline event handlers, semantic and accessible HTML.",
-          "Added dark/light theming, Formspree contact form, animated stats counter, scroll progress bar, and a scrollable case-study modal — all without a single npm package."
+          "Added dark/light theming, Formspree contact form, animated stats counter, scroll progress bar and a scrollable case-study modal, all without a single npm package."
         ],
         results: [
-          "Live at kkemp.co.uk — a real deployed product, not a mock-up.",
+          "Live at kkemp.co.uk as a real deployed site, not a mock-up.",
           "Demonstrates frontend security awareness in a practical, tangible way.",
           "Fast, accessible, and costs nothing to run."
         ],
@@ -139,19 +139,19 @@ const state = {
     {
       title: "Facial Recognition: How It Actually Works",
       date: "2026-03-01",
-      desc: "I used facial recognition in FaceLock. Here's what I learned going beyond the library — encodings, cosine similarity distance matching, ONNX model deployment, and where it fails under real conditions.",
+      desc: "I used facial recognition in FaceLock. Here's what I learned going beyond the library: encodings, cosine similarity distance matching, ONNX model deployment, and where it fails under real conditions.",
       href: "writeups/facial-recognition.html"
     },
     {
       title: "Keystroke & Mouse Tracking: What I Built and Why It Matters",
       date: "2026-02-10",
-      desc: "I built a behavioural biometrics system for my dissertation. Here's how it works, what features matter, and how the same techniques get weaponised — and what that means for detection.",
+      desc: "I built a behavioural biometrics system for my dissertation. Here's how it works, what features matter, and how the same techniques get weaponised, and what that means for detection.",
       href: "writeups/keystroke-mouse-tracking.html"
     },
     {
       title: "NLP: What I Actually Learned",
       date: "2026-01-20",
-      desc: "Notes from my NLP module — tokenisation, embeddings, attention, and why DistilBERT at 87.5% beats BiLSTM at 60%. Plus why NLP keeps showing up in security more than most people expect.",
+      desc: "Notes from my NLP module: tokenisation, embeddings, attention, and why DistilBERT at 87.5% beats BiLSTM at 60%. Plus why NLP keeps showing up in security more than most people expect.",
       href: "writeups/nlp-what-i-learned.html"
     }
   ]
@@ -196,26 +196,6 @@ window.addEventListener("scroll", () => {
   $(".scroll-progress").style.width = `${pct}%`;
 }, { passive: true });
 
-// ─── Visitor counter ──────────────────────────────────────────────────────────
-function renderVisitorCounter(num) {
-  const container = $("#visitorCounter");
-  if (!container) return;
-  const raw = String(num).padStart(5, "0");
-  const parts = [raw.slice(0, 2), raw.slice(2, 3), raw.slice(3)];
-  const groups = [parts[0].split(""), [","], parts[1].split(""), [","], parts[2].split("")];
-  container.innerHTML = groups.flat().map(ch =>
-    ch === "," ? `<span class="v-sep">,</span>` : `<span class="v-digit">${escapeHtml(ch)}</span>`
-  ).join("");
-}
-
-function getVisitorCount() {
-  const STORE_KEY = "kkemp_visits";
-  const count = parseInt(localStorage.getItem(STORE_KEY) || "0", 10) + 1;
-  localStorage.setItem(STORE_KEY, String(count));
-  return count;
-}
-renderVisitorCounter(getVisitorCount());
-
 // ─── Animated counter ─────────────────────────────────────────────────────────
 function animateCounter(el, target, duration = 900) {
   const num  = parseInt(target);
@@ -230,12 +210,14 @@ function animateCounter(el, target, duration = 900) {
   })(start);
 }
 
+if (!state.thmRooms) $("#statRoomsWrap").remove();
+
 new IntersectionObserver((entries, obs) => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     animateCounter($("#statProjects"), state.projects.length);
     animateCounter($("#statWriteups"), state.writeups.length);
-    animateCounter($("#statRooms"),    state.thmRooms);
+    if (state.thmRooms) animateCounter($("#statRooms"), state.thmRooms);
     obs.disconnect();
   });
 }, { threshold: 0.5 }).observe($(".stats"));
@@ -371,16 +353,16 @@ contactForm.addEventListener("submit", async e => {
       headers: { Accept: "application/json" }
     });
     if (res.ok) {
-      formStatus.textContent = "✓ Message sent — I'll get back to you soon.";
+      formStatus.textContent = "✓ Message sent. I'll get back to you soon.";
       formStatus.className = "form-status form-success";
       contactForm.reset();
     } else {
       const json = await res.json().catch(() => ({}));
-      formStatus.textContent = `✗ ${json?.errors?.[0]?.message || "Something went wrong — try emailing directly."}`;
+      formStatus.textContent = `✗ ${json?.errors?.[0]?.message || "Something went wrong. Try emailing me directly."}`;
       formStatus.className = "form-status form-error";
     }
   } catch {
-    formStatus.textContent = "✗ Could not send — check your connection or email me directly.";
+    formStatus.textContent = "✗ Could not send. Check your connection or email me directly.";
     formStatus.className = "form-status form-error";
   } finally {
     submitBtn.disabled = false;
