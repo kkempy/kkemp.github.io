@@ -153,31 +153,6 @@ body::after {
 }
 .hero-left { position: relative; }
 
-/* Visitor counter — from the screenshot */
-.visitor-row {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 24px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-}
-.visitor-counter { display: inline-flex; gap: 2px; }
-.v-digit {
-  display: inline-grid; place-items: center;
-  width: 20px; height: 24px;
-  background: var(--surface);
-  border: 1px solid var(--border-2);
-  border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 0.8rem; font-weight: 600;
-  color: var(--text);
-}
-.v-sep {
-  display: inline-grid; place-items: center;
-  width: 10px; color: var(--muted);
-  font-family: var(--mono); font-size: 0.75rem;
-}
-
 h1 {
   font-size: clamp(50px, 7.5vw, 94px);
   font-weight: 800;
@@ -275,7 +250,7 @@ h1 {
 .small    { font-size: 0.85rem; }
 
 .stats {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 9px;
 }
 .stat {
   background: var(--surface); border: 1px solid var(--border);
